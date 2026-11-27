@@ -38,7 +38,7 @@ LOGIN = """
 <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head><body class="container py-5" style="max-width:400px">
-<h3>Login</h3><p class="text-danger">{{ error }}</p>
+<h3>Admin Login</h3><p class="text-danger">{{ error }}</p>
 <form method="post"><input name="username" class="form-control mb-2" placeholder="Username">
 <input name="password" type="password" class="form-control mb-2" placeholder="Password">
 <button class="btn btn-primary w-100">Login</button></form></body></html>
