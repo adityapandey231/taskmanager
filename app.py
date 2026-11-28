@@ -22,7 +22,7 @@ HOME = """
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head><body class="container py-4">
-<h2>My Task Manager App</h2><a href="/logout">Logout</a>
+<h2>Task Manager v2</h2><a href="/logout">Logout</a>
 <form method="post" action="/add" class="d-flex my-3">
 <input name="title" class="form-control me-2" placeholder="New task" required>
 <button class="btn btn-primary">Add</button></form>
