@@ -5,3 +5,5 @@ tasks.db
 .terraform/
 *.tfstate
 *.tfstate.backup
+
+.env

@@ -18,6 +18,13 @@ pipeline {
                 sh '. venv/bin/activate && pytest'
             }
         }
+        stage('Secure Credentials') {
+            steps {
+                withCredentials([string(credentialsId: 'flask-secret-key', variable: 'SECRET_KEY')]) {
+                    sh 'echo "Secret from Jenkins credentials: $SECRET_KEY"'
+                }
+            }
+        }
         stage('Package') {
             steps {
                 sh 'docker build -t taskmanager:${BUILD_NUMBER} .'
