@@ -1,7 +1,9 @@
 from flask import Flask, request, redirect, session, jsonify, render_template_string
 import sqlite3, os
+from prometheus_flask_exporter import PrometheusMetrics
 
 app = Flask(__name__)
+metrics = PrometheusMetrics(app)
 app.secret_key = os.getenv("SECRET_KEY", "dev-secret")
 DB = os.getenv("DB_PATH", "tasks.db")
 
