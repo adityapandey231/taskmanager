@@ -23,7 +23,7 @@ HOME = """
 <!doctype html><html><head><title>Task Manager</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head><body class="container py-4">
+</head><body class="container py-4"><div style="background:{{ color }};color:white;padding:6px;text-align:center">Version: {{ color }}</div>
 <h2>Task Manager v2</h2><a href="/logout">Logout</a>
 <form method="post" action="/add" class="d-flex my-3">
 <input name="title" class="form-control me-2" placeholder="New task" required>
@@ -70,7 +70,7 @@ def home():
     con = db()
     tasks = con.execute("SELECT * FROM tasks").fetchall()
     con.close()
-    return render_template_string(HOME, tasks=tasks)
+    return render_template_string(HOME, tasks=tasks, color=os.getenv("APP_COLOR","blue"))
 
 @app.route("/add", methods=["POST"])
 def add():

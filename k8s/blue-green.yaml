@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskmanager-blue
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskmanager-bg
+      version: blue
+  template:
+    metadata:
+      labels:
+        app: taskmanager-bg
+        version: blue
+    spec:
+      containers:
+        - name: web
+          image: taskmanager:bg
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_COLOR
+              value: blue
+          envFrom:
+            - configMapRef:
+                name: taskmanager-config
+            - secretRef:
+                name: taskmanager-secret
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskmanager-green
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskmanager-bg
+      version: green
+  template:
+    metadata:
+      labels:
+        app: taskmanager-bg
+        version: green
+    spec:
+      containers:
+        - name: web
+          image: taskmanager:bg
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_COLOR
+              value: green
+          envFrom:
+            - configMapRef:
+                name: taskmanager-config
+            - secretRef:
+                name: taskmanager-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskmanager-bg-service
+spec:
+  type: NodePort
+  selector:
+    app: taskmanager-bg
+    version: blue
+  ports:
+    - port: 5000
+      targetPort: 5000
+      nodePort: 30008
