@@ -1,0 +1,36 @@
+- name: Deploy Task Manager application files
+  hosts: local
+  vars:
+    app_dir: /opt/taskmanager
+  tasks:
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Copy Kubernetes manifest
+      ansible.builtin.copy:
+        src: ../k8s/app.yaml
+        dest: "{{ app_dir }}/app.yaml"
+        mode: "0644"
+
+    - name: Copy Docker files
+      ansible.builtin.copy:
+        src: "../{{ item }}"
+        dest: "{{ app_dir }}/{{ item }}"
+        mode: "0644"
+      loop:
+        - Dockerfile
+        - docker-compose.yml
+        - app.py
+        - requirements.txt
+
+    - name: List deployed files
+      ansible.builtin.command: ls -l {{ app_dir }}
+      register: files_out
+      changed_when: false
+
+    - name: Show deployed files
+      ansible.builtin.debug:
+        msg: "{{ files_out.stdout_lines }}"

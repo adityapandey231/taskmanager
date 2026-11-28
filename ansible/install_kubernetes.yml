@@ -1,0 +1,27 @@
+- name: Install Kubernetes tools
+  hosts: local
+  vars:
+    kubectl_version: v1.30.0
+  tasks:
+    - name: Install curl and certificates
+      ansible.builtin.apt:
+        name:
+          - curl
+          - ca-certificates
+        state: present
+        update_cache: true
+
+    - name: Download kubectl
+      ansible.builtin.get_url:
+        url: "https://dl.k8s.io/release/{{ kubectl_version }}/bin/linux/amd64/kubectl"
+        dest: /usr/local/bin/kubectl
+        mode: "0755"
+
+    - name: Check kubectl version
+      ansible.builtin.command: kubectl version --client
+      register: kubectl_out
+      changed_when: false
+
+    - name: Show kubectl version
+      ansible.builtin.debug:
+        msg: "{{ kubectl_out.stdout_lines }}"

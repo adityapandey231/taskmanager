@@ -1,0 +1,36 @@
+- name: Configuration management
+  hosts: local
+  vars:
+    app_name: taskmanager
+    app_port: 5000
+    app_env: production
+  tasks:
+    - name: Create config directory
+      ansible.builtin.file:
+        path: /etc/taskmanager
+        state: directory
+        mode: "0755"
+
+    - name: Write application config file
+      ansible.builtin.copy:
+        dest: /etc/taskmanager/app.conf
+        mode: "0644"
+        content: |
+          APP_NAME={{ app_name }}
+          APP_PORT={{ app_port }}
+          APP_ENV={{ app_env }}
+      notify: Show config changed
+
+    - name: Read config file
+      ansible.builtin.command: cat /etc/taskmanager/app.conf
+      register: conf_out
+      changed_when: false
+
+    - name: Show config
+      ansible.builtin.debug:
+        msg: "{{ conf_out.stdout_lines }}"
+
+  handlers:
+    - name: Show config changed
+      ansible.builtin.debug:
+        msg: "Configuration updated"
